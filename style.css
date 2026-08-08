@@ -1,0 +1,251 @@
+/* ============================================
+   Vadde Chaithra — Portfolio Stylesheet
+   Semantic, accessible, mobile-first design
+   ============================================ */
+
+:root {
+  --color-bg: #ffffff;
+  --color-text: #16192b;
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-accent: #0ea5a4;
+  --color-muted: #5b6478;
+  --color-border: #e3e7ef;
+  --color-surface: #f7f9fc;
+  --color-focus: #f59e0b;
+  --font-base: "Segoe UI", Roboto, Arial, sans-serif;
+  --max-width: 1000px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.65;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 4px;
+  z-index: 100;
+}
+.skip-link:focus { left: 12px; top: 12px; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+header.site-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+nav.primary-nav ul {
+  list-style: none;
+  display: flex;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+}
+
+nav.primary-nav a {
+  color: var(--color-text);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 2px;
+  border-bottom: 2px solid transparent;
+}
+
+nav.primary-nav a:hover,
+nav.primary-nav a[aria-current="page"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+main {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+section { margin-bottom: 52px; }
+
+h1 { font-size: 2.3rem; margin-bottom: 8px; }
+h2 { font-size: 1.6rem; margin-bottom: 18px; color: var(--color-primary-dark); }
+h3 { margin-top: 0; }
+
+.subtitle { color: var(--color-muted); font-size: 1.15rem; margin-top: 0; }
+
+.tagline-badges { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+.badge {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-primary-dark);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+
+.btn {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.btn:hover { background: var(--color-primary-dark); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+.btn-outline:hover { background: var(--color-primary); color: #fff; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+article.card, .info-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--color-surface);
+}
+
+.project-links { margin-top: 12px; }
+.project-links a {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.project-links a:hover { text-decoration: underline; }
+
+.skills-list, .cert-list, .achieve-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+.skills-list li, .cert-list li, .achieve-list li {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.95rem;
+}
+
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+  border-left: 3px solid var(--color-primary);
+  padding: 4px 0 20px 20px;
+  margin-left: 6px;
+  position: relative;
+}
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 6px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+.timeline .role { font-weight: 700; }
+.timeline .org-date { color: var(--color-muted); font-size: 0.92rem; margin-bottom: 6px; }
+
+table.edu-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+table.edu-table caption { text-align: left; font-weight: 700; margin-bottom: 8px; }
+table.edu-table th, table.edu-table td {
+  border: 1px solid var(--color-border);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+table.edu-table th { background: var(--color-surface); }
+
+form.contact-form { display: flex; flex-direction: column; gap: 18px; max-width: 520px; }
+fieldset { border: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 18px; }
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+label { font-weight: 600; }
+.required-indicator { color: #b91c1c; }
+input, textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+.field-hint { font-size: 0.85rem; color: var(--color-muted); }
+
+.contact-details { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 10px; }
+.contact-details a { color: var(--color-primary); text-decoration: none; font-weight: 600; }
+.contact-details a:hover { text-decoration: underline; }
+
+footer.site-footer {
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  text-align: center;
+  padding: 24px 20px;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .header-inner { flex-direction: column; align-items: flex-start; }
+  nav.primary-nav ul { gap: 16px; }
+}
